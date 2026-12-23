@@ -40,6 +40,8 @@ renderSolutions();
 
 n.addEventListener("change", (event) => {
   event.preventDefault();
+  if (n.value > 15)
+    n.value = 15;
   count = n.value;
   renderSolutions();
 });
