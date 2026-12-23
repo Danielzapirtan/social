@@ -17,9 +17,9 @@ function renderSolutions() {
     }
     if (l == k) {
       const solution = document.createElement("div");
-      soution.innerHTML = ``;
+      solution.innerHTML = ``;
       for (j = 0; j < count; j++) {
-        soution.innerHTML += `${l} `;
+        solution.innerHTML += `${l} `;
         l = sdiv(l);
       }
       solutions.appendChild(solution);
