@@ -1,0 +1,11 @@
+* {
+  font-family: Monospace;
+  font-size: 17px;
+}
+
+.solutions {
+  width: 90vw;
+  height: 45vh;
+  overflow: auto;
+}
+
