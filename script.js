@@ -1,36 +1,12 @@
-const n = document.querySelector("n");
+const n = document.getElementById("n");
 const solutions = document.querySelector(".solutions");
 
 let count = 6;
-
-n.addEventListener("change", (event) => {
-  event.preventDefault();
-  count = n.value;
-  renderSolutions();
-});
-
-function renderSolutions() {
-  for (k = 6; k <= 1000000; k += 1) {
-    l = k;
-    for (j = 0; j < count; j++) {
-      l = sdiv(l);
-    }
-    if (l == k) {
-      const solution = document.createElement("div");
-      solution.innerHTML = ``;
-      for (j = 0; j < count; j++) {
-        solution.innerHTML += `${l} `;
-        l = sdiv(l);
-      }
-      solutions.appendChild(solution);
-    }
-  }
-  solutions.innerHTML += `These are the solutions up to 1000000`;
-}
+n.value = count;
 
 function sdiv(l) {
-  s = 0;
-  for (k = 1; k <= l / k; k++) {
+  let s = 0;
+  for (let k = 1; k <= l / k; k++) {
     if (l % k === 0) {
       if (k * k === l)
         s += k;
@@ -40,4 +16,30 @@ function sdiv(l) {
   return s - l;
 }
 
+function renderSolutions() {
+  for (let k = 6; k <= 100000; k += 1) {
+    l = k;
+    for (let j = 0; j < count; j++) {
+      l = sdiv(l);
+    }
+    if (l === k) {
+      const solution = document.createElement("div");
+      solution.innerHTML = ``;
+      for (let j = 0; j < count; j++) {
+        solution.innerHTML += `${l} `;
+        l = sdiv(l);
+      }
+      solutions.appendChild(solution);
+    }
+  }
+  solutions.innerHTML += `These are the solutions up to 100000`;
+}
+
 renderSolutions();
+
+n.addEventListener("change", (event) => {
+  event.preventDefault();
+  count = n.value;
+  renderSolutions();
+});
+
