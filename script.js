@@ -1,4 +1,4 @@
-const n = document.querySelector(".n");
+const n = document.querySelector("n");
 const solutions = document.querySelector(".solutions");
 
 let count = 6;
