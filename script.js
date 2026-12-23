@@ -40,3 +40,4 @@ function sdiv(l) {
   return s;
 }
 
+renderSolutions();
