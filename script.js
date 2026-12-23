@@ -37,7 +37,7 @@ function sdiv(l) {
       else s += (k + l / k);
     }
   }
-  return s;
+  return s - l;
 }
 
 renderSolutions();
