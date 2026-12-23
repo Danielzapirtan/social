@@ -17,6 +17,7 @@ function sdiv(l) {
 }
 
 function renderSolutions() {
+  solutions.innerHTML = ``;
   for (let k = 6; k <= 100000; k += 1) {
     l = k;
     for (let j = 0; j < count; j++) {
